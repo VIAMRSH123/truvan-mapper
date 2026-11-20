@@ -85,6 +85,9 @@ def build_graph(proposer: Proposer, ledger: Ledger, max_attempts: int = 3,
         })
         action = decision.get("action")
         _check_keep(action, decision, len(state["proposals"]))
+        if action == "reject" and not str(decision.get("notes") or "").strip():
+            raise ValueError("A reject needs a reason: pass non-empty 'notes' so the proposer "
+                             "can act on it.")
         history = state.get("history", []) + [{
             "attempt": state["attempt"],
             "proposer": proposer.name,
@@ -108,7 +111,7 @@ def build_graph(proposer: Proposer, ledger: Ledger, max_attempts: int = 3,
                 return Command(goto="save", update={
                     "decision": decision, "history": history, "excluded": excluded})
             return Command(goto="propose", update={
-                "feedback": decision.get("notes") or "Rejected without notes.",
+                "feedback": decision["notes"].strip(),
                 "excluded": excluded, "pinned": pinned, "history": history})
 
         raise ValueError(f"Unknown review action: {action!r}")

@@ -118,6 +118,20 @@ def test_reject_with_out_of_range_pin_is_refused(tmp_path):
     assert ledger.entries() == []
 
 
+@pytest.mark.parametrize("decision", [
+    {"action": "reject"}, {"action": "reject", "notes": ""}, {"action": "reject", "notes": "  "},
+    {"action": "reject", "notes": None}])
+def test_reject_without_a_reason_is_refused(tmp_path, decision):
+    ledger = Ledger(tmp_path / "l.jsonl")
+    fake = FakeProposer([[GOOD], [GOOD2]])
+    g = build_graph(fake, ledger)
+    cfg = {"configurable": {"thread_id": "A.6.2.4"}}
+    g.invoke({"control_id": "A.6.2.4"}, cfg)
+    with pytest.raises(ValueError, match="reason"):
+        g.invoke(Command(resume=decision), cfg)
+    assert ledger.entries() == [] and len(fake.calls) == 1   # no silent retry either
+
+
 def test_reject_sends_feedback_and_exclusions_back(tmp_path):
     ledger = Ledger(tmp_path / "l.jsonl")
     fake = FakeProposer([[GOOD], [GOOD2]])

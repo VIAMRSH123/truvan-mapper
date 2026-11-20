@@ -39,7 +39,7 @@ below was checked against the code on 2026-10-19 (baseline: 12 tests passing).
       with zero mappings. Reject the decision (or ignore invalid indexes and refuse an empty edit)
       so a typo can't erase a control's mappings from the audit record. Cover `edit` and the
       `reject`-pin path in tests.
-- [ ] **A4 — Graph accepts `reject` with no notes.** The CLI insists on a reason but
+- [x] **A4 — Graph accepts `reject` with no notes.** The CLI insists on a reason but
       `build_graph` does not: a scripted/other caller can resume with `{"action": "reject"}` and the
       proposer gets the placeholder "Rejected without notes." The README says a reject needs a
       reason. Enforce it in the `human_review` node (raise a clear `ValueError`) and test it.
@@ -92,3 +92,4 @@ commit as the work, so the sha isn't known yet; leave it out.
 - 2026-10-21 - A1 - fix: make Ledger.verify() report damaged ledger files instead of crashing
 - 2026-10-31 - A2 - fix: treat non-finite confidence as 0.0 in the validator
 - 2026-11-10 - A3 - fix: refuse edit/reject decisions whose keep indexes match no proposal
+2026-11-20 - A4 - fix: refuse a reject decision that carries no reason
