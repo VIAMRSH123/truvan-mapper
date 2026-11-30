@@ -48,7 +48,7 @@ below was checked against the code on 2026-10-19 (baseline: 12 tests passing).
 
 `mapper/cli.py` (130 lines) has no tests; `report.py` has one smoke test.
 
-- [ ] **B1 — CLI tests** (`tests/test_cli.py`): `run --decisions demo/decisions.json` end to end in
+- [x] **B1 — CLI tests** (`tests/test_cli.py`): `run --decisions demo/decisions.json` end to end in
       `tmp_path` (statuses approved/edited/rejected-then-approved), `--auto-approve`, an unknown
       `--controls` ID failing fast, `verify` exit code 0 on a clean ledger and 1 on a tampered one,
       and `report` rebuilding HTML from an existing ledger.
@@ -93,3 +93,4 @@ commit as the work, so the sha isn't known yet; leave it out.
 - 2026-10-31 - A2 - fix: treat non-finite confidence as 0.0 in the validator
 - 2026-11-10 - A3 - fix: refuse edit/reject decisions whose keep indexes match no proposal
 2026-11-20 - A4 - fix: refuse a reject decision that carries no reason
+2026-11-30 - B1 - test: cover the CLI run/verify/report commands end to end
