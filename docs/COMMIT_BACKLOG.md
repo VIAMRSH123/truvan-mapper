@@ -52,7 +52,7 @@ below was checked against the code on 2026-10-19 (baseline: 12 tests passing).
       `tmp_path` (statuses approved/edited/rejected-then-approved), `--auto-approve`, an unknown
       `--controls` ID failing fast, `verify` exit code 0 on a clean ledger and 1 on a tampered one,
       and `report` rebuilding HTML from an existing ledger.
-- [ ] **B2 — Catalog integrity test.** Assert 38 unique ISO control IDs, 16 EU articles, 19 NIST
+- [x] **B2 — Catalog integrity test.** Assert 38 unique ISO control IDs, 16 EU articles, 19 NIST
       categories (the numbers the README states), every item has `id`/`title`/`summary`/`keywords`,
       and every `DEFAULT_CONTROLS` ID in `cli.py` exists. Catches a data edit that breaks the
       README's claims.
@@ -94,3 +94,4 @@ commit as the work, so the sha isn't known yet; leave it out.
 - 2026-11-10 - A3 - fix: refuse edit/reject decisions whose keep indexes match no proposal
 2026-11-20 - A4 - fix: refuse a reject decision that carries no reason
 2026-11-30 - B1 - test: cover the CLI run/verify/report commands end to end
+2026-12-10 - B2 - test: pin the shipped catalogs to the sizes and fields the README states
