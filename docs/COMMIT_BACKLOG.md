@@ -56,7 +56,7 @@ below was checked against the code on 2026-10-19 (baseline: 12 tests passing).
       categories (the numbers the README states), every item has `id`/`title`/`summary`/`keywords`,
       and every `DEFAULT_CONTROLS` ID in `cli.py` exists. Catches a data edit that breaks the
       README's claims.
-- [ ] **B3 — Report rendering tests.** HTML-escaping of reviewer notes and rationale (inject
+- [x] **B3 — Report rendering tests.** HTML-escaping of reviewer notes and rationale (inject
       `<script>`), the BROKEN state when the ledger is tampered, a `rejected` entry rendering "No
       mapping accepted", and that a later review of the same control supersedes the earlier one.
 - [ ] **B4 — `ClaudeProposer` edge cases.** Feedback and the exclude list appear in the prompt,
@@ -95,3 +95,4 @@ commit as the work, so the sha isn't known yet; leave it out.
 2026-11-20 - A4 - fix: refuse a reject decision that carries no reason
 2026-11-30 - B1 - test: cover the CLI run/verify/report commands end to end
 2026-12-10 - B2 - test: pin the shipped catalogs to the sizes and fields the README states
+2026-12-20 - B3 - test: cover report escaping, BROKEN banner, rejected and superseded entries
