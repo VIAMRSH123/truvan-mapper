@@ -59,7 +59,7 @@ below was checked against the code on 2026-10-19 (baseline: 12 tests passing).
 - [x] **B3 — Report rendering tests.** HTML-escaping of reviewer notes and rationale (inject
       `<script>`), the BROKEN state when the ledger is tampered, a `rejected` entry rendering "No
       mapping accepted", and that a later review of the same control supersedes the earlier one.
-- [ ] **B4 — `ClaudeProposer` edge cases.** Feedback and the exclude list appear in the prompt,
+- [x] **B4 — `ClaudeProposer` edge cases.** Feedback and the exclude list appear in the prompt,
       a response with no `tool_use` block returns `[]`, and `make_proposer("llm")` exits with the
       documented message when `ANTHROPIC_API_KEY` is unset.
 - [ ] **B5 — Ledger behaviour.** `seq` increments, `latest_by_control` returns the last decision,
@@ -96,3 +96,4 @@ commit as the work, so the sha isn't known yet; leave it out.
 2026-11-30 - B1 - test: cover the CLI run/verify/report commands end to end
 2026-12-10 - B2 - test: pin the shipped catalogs to the sizes and fields the README states
 2026-12-20 - B3 - test: cover report escaping, BROKEN banner, rejected and superseded entries
+2026-12-30 - B4 - test: cover ClaudeProposer edge cases and make_proposer's missing-key exit
